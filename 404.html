@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | Astoria BBQ</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#252621">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Ultra&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-ink: oklch(22% 0.006 116); --color-on-dark: oklch(96.6% 0.005 106.5); --color-on-dark-2: oklch(83% 0.008 106);
+  --color-accent: oklch(70.3% 0.161 49); --color-accent-press: oklch(64% 0.163 46); --color-focus: oklch(84.2% 0.139 85.7);
+  --font-display: "Ultra", ui-serif, serif; --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { display: grid; place-items: center; margin: 0; padding: 24px; background: var(--color-ink); color: var(--color-on-dark); font: 400 1.0625rem/1.6 var(--font-body); text-align: center; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+main { display: grid; justify-items: center; gap: 16px; max-width: 32rem; }
+img { display: block; }
+h1 { margin: 8px 0 0; font: 400 clamp(2rem, 5vw + 1rem, 3.25rem)/1.05 var(--font-display); }
+p { margin: 0; color: var(--color-on-dark-2); }
+.btn { display: inline-flex; align-items: center; min-height: 48px; margin-top: 8px; padding: 0 24px; border-radius: 4px; background: var(--color-accent); color: var(--color-ink); font-weight: 600; text-decoration: none; }
+.btn:hover { background: var(--color-accent-press); }
+a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <img data-home-src="art/logo-badge.webp" src="/art/logo-badge.webp" alt="" width="120" height="104">
+  <h1>That page isn’t on the menu.</h1>
+  <p>The link may be old or mistyped. The brisket’s still on the smoker, though.</p>
+  <a class="btn" data-home href="/">Back to Astoria BBQ</a>
+  <p>Or call <a href="tel:+17188084925">(718) 808-4925</a></p>
+</main>
+<script>
+// GitHub Pages serves this page for any missing address. On a project site (user.github.io/repo/) the site lives one
+// folder down, so point the links at that folder; on a custom domain the site is at /.
+(function () {
+  var seg = location.pathname.split('/')[1];
+  var base = /\.github\.io$/.test(location.hostname) && seg ? '/' + seg + '/' : '/';
+  document.querySelector('[data-home]').href = base;
+  var img = document.querySelector('[data-home-src]'); img.src = base + img.getAttribute('data-home-src');
+})();
+</script>
+</body>
+</html>

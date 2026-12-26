@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anzumr.github.io/astoria-bbq-site/sitemap.xml
